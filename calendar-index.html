@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Calendar — Unisphere</title>
+<meta name="description" content="Track registration, exams, add/drop deadlines, and semester dates, with a heads-up when a deadline falls on a day your timetable has class.">
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calendar-style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="calendar-index.html" class="brand"><img src="logo_small.png" alt="" style="height:22px;"><span>Calendar</span></a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html#modules">Modules</a></li>
+    <li><a href="timetable-index.html">Timetable</a></li>
+    <li><a href="gpa-index.html">GPA</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode">☀ <span class="label">Light</span></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode">● <span class="label">Dark</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="cal-header">
+  <div class="eyebrow-pill"><span class="dot"></span>Key semester dates</div>
+  <h1>Never miss a deadline.</h1>
+  <p class="sub">Log registration windows, exams, add/drop deadlines, and semester dates. Anything that lands on a day your timetable has class gets flagged automatically.</p>
+</header>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>Add a date</h2>
+    <p>Pick a category, name it, and set the date.</p>
+  </div>
+
+  <div class="builder-grid">
+    <div class="card">
+      <h3 class="sub-head">New entry</h3>
+      <form id="eventForm">
+        <div class="field">
+          <label for="evCategory">Category</label>
+          <select id="evCategory" name="category" required>
+            <option value="" disabled selected>Choose a category</option>
+            <option value="registration">Registration</option>
+            <option value="exams">Exams</option>
+            <option value="adddrop">Add/Drop Deadline</option>
+            <option value="start">Semester Start</option>
+            <option value="end">Semester End</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="evTitle">Label</label>
+          <input type="text" id="evTitle" name="title" placeholder="e.g. Late registration closes" required>
+        </div>
+        <div class="field">
+          <label for="evDate">Date</label>
+          <input type="date" id="evDate" name="date" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><span class="icon-capsule">＋</span>Add date</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 class="sub-head">Your dates</h3>
+
+      <div class="view-toggle">
+        <button type="button" data-view-btn="list" class="is-active">List</button>
+        <button type="button" data-view-btn="calendar">Calendar</button>
+      </div>
+
+      <div id="listView">
+        <div class="event-list" id="eventList"></div>
+      </div>
+
+      <div id="calendarView" style="display:none;">
+        <div class="cal-nav">
+          <button type="button" id="prevMonth">←</button>
+          <h4 id="calMonthLabel"></h4>
+          <button type="button" id="nextMonth">→</button>
+        </div>
+        <div class="cal-grid" id="calGridLabels">
+          <div class="cal-day-label">Mon</div><div class="cal-day-label">Tue</div><div class="cal-day-label">Wed</div>
+          <div class="cal-day-label">Thu</div><div class="cal-day-label">Fri</div><div class="cal-day-label">Sat</div>
+          <div class="cal-day-label">Sun</div>
+        </div>
+        <div class="cal-grid" id="calGrid" style="margin-top:6px;"></div>
+        <div class="cal-day-detail" id="calDayDetail" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>Academic Calendar — part of Unisphere.</span>
+  <span><a href="index.html">Unisphere</a> · <a href="timetable-index.html">Timetable</a> · <a href="gpa-index.html">GPA</a></span>
+</footer>
+
+<script src="theme.js"></script>
+<script src="calendar-script.js"></script>
+</body>
+</html>

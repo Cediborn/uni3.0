@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ClashBoard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="timetable-style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="timetable-index.html" class="brand"><span class="dot"></span>ClashBoard</a>
+  </div>
+  <ul>
+    <li><a href="timetable-index.html" class="navlink">Build</a></li>
+    <li><a href="timetable-about.html" class="navlink active">About</a></li>
+    <li><a href="timetable-privacy.html" class="navlink">Privacy</a></li>
+  </ul>
+</nav>
+
+<div class="prose">
+  <h1>About ClashBoard</h1>
+  <p class="updated">A small tool for a common first-semester problem.</p>
+
+  <p>Every semester, University of Ghana students are assigned to course groups scattered across different lecture halls, and the timetable never looks the same twice. Working out whether Group 3 of one course collides with Group GK-D of another usually means lining up several PDFs by hand.</p>
+
+  <p>ClashBoard turns that into a form: add each class once, and any overlapping time slot is flagged immediately — on the weekly board and through a quick "would this clash?" check for anything you're thinking of adding, like a study group or a part-time shift.</p>
+
+  <h2>How it works</h2>
+  <p>Everything runs in your browser. There's no server, no account, and no submission button that sends your timetable anywhere. Your schedule is saved to your device using local browser storage so it's there when you come back — see the <a href="timetable-privacy.html">privacy page</a> for the full detail.</p>
+
+  <h2>Who it's for</h2>
+  <p>Built with Level 100 students in mind, but the day/time/venue format works for any course, group, or level. The course-code suggestions are drawn from UG's published Level 100 catalog, but you can type any code.</p>
+
+  <h2>Feedback</h2>
+  <p>This is an early, open version. If a feature would help — clash checks across a full week of hypothetical additions, exporting the board as an image, or dark/light themes — open an issue on the project's GitHub repository.</p>
+</div>
+
+<footer class="site-footer">
+  <span>ClashBoard — built for UG students, by a UG student.</span>
+  <span><a href="timetable-privacy.html">Privacy</a> · <a href="timetable-index.html">Build</a></span>
+</footer>
+
+</body>
+</html>

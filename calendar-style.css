@@ -1,0 +1,239 @@
+/* ============================================================
+   Academic Calendar — page-specific styles.
+   Loaded alongside style.css (shared hub tokens/nav/buttons).
+   ============================================================ */
+
+.cal-header {
+  padding: 56px 6vw 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-hero);
+}
+.cal-header h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  margin: 0 0 12px;
+  color: var(--text-primary);
+}
+.cal-header p.sub {
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+/* ---------------- View toggle ---------------- */
+
+.view-toggle {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  margin-bottom: 32px;
+}
+.view-toggle button {
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-tertiary);
+}
+.view-toggle button.is-active { background: var(--accent); color: #fff; }
+
+/* ---------------- Add-event form ---------------- */
+
+.builder-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 24px;
+}
+@media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h3.sub-head {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 18px;
+  color: var(--text-primary);
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Category tag colors */
+.cat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.cat-tag.cat-registration { background: rgba(84,172,191,0.14); color: var(--accent-strong); }
+.cat-tag.cat-exams { background: rgba(235,87,87,0.12); color: #EB5757; }
+.cat-tag.cat-adddrop { background: rgba(242,201,76,0.14); color: #D9A62E; }
+.cat-tag.cat-start { background: var(--green-soft); color: var(--green); }
+.cat-tag.cat-end { background: var(--surface-2); color: var(--text-tertiary); }
+
+/* ---------------- Event list ---------------- */
+
+.event-list { display: flex; flex-direction: column; gap: 10px; }
+
+.event-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  flex-wrap: wrap;
+}
+.event-row .left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.event-row .title { font-weight: 700; font-size: 0.92rem; color: var(--text-primary); }
+.event-row .date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+}
+.event-row .clash-note {
+  font-size: 0.76rem;
+  color: #EB5757;
+  font-family: var(--font-mono);
+  width: 100%;
+  margin-top: 4px;
+}
+.event-row .countdown {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+.event-row .countdown.is-past { color: var(--text-tertiary); }
+.event-row .countdown.is-today { color: var(--green); }
+.event-row button.remove {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-tertiary); font-size: 1rem;
+}
+.event-row button.remove:hover { color: #EB5757; }
+
+.empty-note {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 30px 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------------- Calendar grid view ---------------- */
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.cal-nav h4 {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+.cal-nav button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.cal-nav button:hover { border-color: var(--border-strong); }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.cal-day-label {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+.cal-cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  background: var(--surface);
+  position: relative;
+  cursor: default;
+}
+.cal-cell.is-blank { border-color: transparent; background: transparent; }
+.cal-cell.is-today { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.cal-cell .num { font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); }
+.cal-cell .dots { display: flex; gap: 3px; margin-top: 4px; flex-wrap: wrap; }
+.cal-cell .dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+
+.cal-day-detail {
+  margin-top: 20px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .cal-cell { font-size: 0.68rem; padding: 4px; }
+  .cal-cell .dots span { width: 5px; height: 5px; }
+}

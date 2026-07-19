@@ -1,0 +1,237 @@
+/* ============================================================
+   GPA Tracker — page-specific styles.
+   Loaded alongside style.css (the hub's shared tokens/nav/buttons),
+   so all colors/fonts below reference variables defined there.
+   ============================================================ */
+
+.gpa-header {
+  padding: 56px 6vw 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-hero);
+}
+
+.gpa-header .eyebrow-pill { margin-bottom: 20px; }
+
+.gpa-header h1 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.5vw, 2.8rem);
+  margin: 0 0 12px;
+  color: var(--text-primary);
+}
+.gpa-header p.sub {
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 0 32px;
+  font-size: 1.02rem;
+}
+
+/* ---------------- Cumulative stat bar ---------------- */
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 780px;
+}
+@media (max-width: 700px) { .stat-row { grid-template-columns: 1fr; } }
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.stat-card .label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.stat-card .value {
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+.stat-card .value.small { font-size: 1.3rem; color: var(--text-primary); font-family: var(--font-mono); }
+
+/* ---------------- Semester builder ---------------- */
+
+.builder-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 24px;
+}
+@media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.card h3.sub-head {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 18px;
+  color: var(--text-primary);
+}
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.field input, .field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.course-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.9fr auto;
+  gap: 8px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+.course-row .field { margin-bottom: 0; }
+
+.pending-list {
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+  padding-top: 12px;
+}
+.pending-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 2px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+.pending-row:last-child { border-bottom: none; }
+.pending-row .code { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+.pending-row .grade-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-strong);
+  margin-left: 8px;
+}
+.pending-row button {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-tertiary); font-size: 0.95rem;
+}
+.pending-row button:hover { color: #EB5757; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+
+/* ---------------- Semester history ---------------- */
+
+.semester-list { display: flex; flex-direction: column; gap: 14px; }
+
+.semester-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.semester-card .head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.semester-card h4 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+.semester-card .gpa-badge {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+table.course-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+table.course-table th {
+  text-align: left;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+}
+table.course-table td {
+  padding: 7px 8px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+table.course-table td.code { font-family: var(--font-mono); }
+table.course-table tr:last-child td { border-bottom: none; }
+
+.remove-semester {
+  background: none; border: 1px solid rgba(235,87,87,0.35);
+  color: #EB5757; border-radius: var(--radius-pill);
+  font-size: 0.72rem; padding: 5px 12px; cursor: pointer;
+}
+.remove-semester:hover { background: rgba(235,87,87,0.1); }
+
+.empty-note {
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 30px 10px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* ---------------- What-if simulator ---------------- */
+
+.sim-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+.sim-result {
+  margin-top: 18px;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  display: none;
+  line-height: 1.6;
+}
+.sim-result.show { display: block; }
+.sim-result.ok { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,183,130,0.35); }
+.sim-result.warn { background: rgba(235,87,87,0.1); color: #EB5757; border: 1px solid rgba(235,87,87,0.35); }

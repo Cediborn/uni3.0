@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClashBoard — UG Timetable Clash Checker</title>
+<meta name="description" content="Build your University of Ghana Level 100 timetable and instantly spot clashing class times. Free, no sign-up, runs entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="timetable-style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="timetable-index.html" class="brand"><span class="dot"></span>ClashBoard</a>
+  </div>
+  <ul>
+    <li><a href="timetable-index.html" class="navlink active">Build</a></li>
+    <li><a href="timetable-about.html" class="navlink">About</a></li>
+    <li><a href="timetable-privacy.html" class="navlink">Privacy</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">UG Level 100 · Clash Checker</div>
+  <h1>Your week.<br>No overlaps.</h1>
+  <p class="sub">Add your course groups and times, and ClashBoard flags any clash the moment two classes land on the same slot — the way a departure board flags a delay.</p>
+
+  <div class="flap-board" aria-label="Next class preview">
+    <div class="flap label">NEXT</div>
+    <div class="flap wide" id="heroNextClass">ADD A CLASS ↓</div>
+  </div>
+
+  <div class="cta-row">
+    <a href="#builder" class="btn btn-primary">Build my timetable</a>
+    <button class="btn btn-ghost" id="loadSampleBtnHero" onclick="document.getElementById('loadSampleBtn').click()">Load a sample</button>
+  </div>
+</header>
+
+<section class="panel paper" id="builder">
+  <div class="section-head">
+    <div class="num">1</div>
+    <h2>🎯 Add your courses</h2>
+    <p>Course code, group/section, day and time. Repeat for every class on your timetable.</p>
+  </div>
+
+  <div class="builder-grid">
+    <div class="card">
+      <h3 class="sub-head">💡 Add a class</h3>
+      <form id="addCourseForm">
+        <div class="field">
+          <label for="courseCode">Course code</label>
+          <input type="text" id="courseCode" name="code" list="courseCatalog" placeholder="e.g. MATH 122" required>
+          <datalist id="courseCatalog"></datalist>
+        </div>
+        <div class="field">
+          <label for="courseGroup">Group / section (optional)</label>
+          <input type="text" id="courseGroup" name="group" placeholder="e.g. Group 3">
+        </div>
+        <div class="field">
+          <label for="courseDay">Day</label>
+          <select id="courseDay" name="day" required>
+            <option value="" disabled selected>Choose a day</option>
+            <option value="MON">Monday</option>
+            <option value="TUE">Tuesday</option>
+            <option value="WED">Wednesday</option>
+            <option value="THU">Thursday</option>
+            <option value="FRI">Friday</option>
+          </select>
+        </div>
+        <div class="field field-row">
+          <div>
+            <label for="startTime">Start</label>
+            <input type="time" id="startTime" name="start" required>
+          </div>
+          <div>
+            <label for="endTime">End</label>
+            <input type="time" id="endTime" name="end" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="courseVenue">Venue (optional)</label>
+          <input type="text" id="courseVenue" name="venue" placeholder="e.g. STAT 002">
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-outline">＋ Add to board</button>
+          <button type="button" id="loadSampleBtn" class="btn btn-ghost" style="color:var(--ink-navy); border-color:var(--line-grey);">Load sample</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 class="sub-head">⭐ Your courses</h3>
+      <div class="chip-list" id="chipList"></div>
+      <div class="form-actions">
+        <button type="button" id="clearAllBtn" class="btn btn-danger-outline">Clear all</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel dark" id="board-anchor">
+  <div class="section-head">
+    <div class="num">2</div>
+    <h2>🏆 Your week, on the board</h2>
+    <p>Clashing sessions are outlined in red so you can spot them at a glance.</p>
+  </div>
+
+  <div class="week-board">
+    <div class="week-grid" id="weekGrid"></div>
+  </div>
+
+  <div class="summary-box" id="summaryBox" style="display:none;"></div>
+</section>
+
+<section class="panel paper-2">
+  <div class="section-head">
+    <div class="num">3</div>
+    <h2>💡 Thinking of adding something new?</h2>
+    <p>Check a study group, a part-time shift, or a new course against your board before you commit to it.</p>
+  </div>
+
+  <div class="checker-card">
+    <h3 class="sub-head">Instant clash check</h3>
+    <form id="checkerForm">
+      <div class="field">
+        <label for="checkLabel">What is it?</label>
+        <input type="text" id="checkLabel" name="label" placeholder="e.g. Study group">
+      </div>
+      <div class="field">
+        <label for="checkDay">Day</label>
+        <select id="checkDay" name="day" required>
+          <option value="" disabled selected>Choose a day</option>
+          <option value="MON">Monday</option>
+          <option value="TUE">Tuesday</option>
+          <option value="WED">Wednesday</option>
+          <option value="THU">Thursday</option>
+          <option value="FRI">Friday</option>
+        </select>
+      </div>
+      <div class="field field-row">
+        <div>
+          <label for="checkStart">Start</label>
+          <input type="time" id="checkStart" name="start" required>
+        </div>
+        <div>
+          <label for="checkEnd">End</label>
+          <input type="time" id="checkEnd" name="end" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-outline">Check for clashes</button>
+    </form>
+    <div class="checker-result" id="checkerResult"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>ClashBoard — built for UG students, by a UG student.</span>
+  <span><a href="timetable-privacy.html">Privacy</a> · <a href="timetable-about.html">About</a> · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
+<script src="timetable-courses-data.js"></script>
+<script src="timetable-script.js"></script>
+</body>
+</html>

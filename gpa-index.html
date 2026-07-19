@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPA Tracker — Unisphere</title>
+<meta name="description" content="Track your semester and cumulative GPA on the UG grading scale, and simulate what grades you need next semester to hit a target.">
+<link rel="icon" href="logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gpa-style.css">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('unisphere_theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch(e){}
+  })();
+</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="index.html" style="opacity:0.55; text-decoration:none; color:inherit; font-size:0.85rem;">&larr; Unisphere</a>
+    <a href="gpa-index.html" class="brand"><img src="logo_small.png" alt="" style="height:22px;"><span>GPA Tracker</span></a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html#modules">Modules</a></li>
+    <li><a href="timetable-index.html">Timetable</a></li>
+    <li><a href="calendar-index.html">Calendar</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <div class="theme-toggle" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-label="Light mode">☀ <span class="label">Light</span></button>
+      <button type="button" data-theme-btn="dark" aria-label="Dark mode">● <span class="label">Dark</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="gpa-header">
+  <div class="eyebrow-pill"><span class="dot"></span>UG grading scale</div>
+  <h1>Know your GPA<br>before results do.</h1>
+  <p class="sub">Log each semester's grades, watch your cumulative GPA update automatically, and check what you'll need next semester to hit a target.</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="label">Cumulative GPA</div>
+      <div class="value" id="cumGpa">0.00</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total credit hours</div>
+      <div class="value small" id="cumCredits">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Semesters logged</div>
+      <div class="value small" id="cumSemesters">0</div>
+    </div>
+  </div>
+</header>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>Build a semester</h2>
+    <p>Add every course from one semester, then save it as a block.</p>
+  </div>
+
+  <div class="builder-grid">
+    <div class="card">
+      <h3 class="sub-head">Add a course</h3>
+      <form id="courseRowForm">
+        <div class="course-row">
+          <div class="field">
+            <label for="gCode">Course code</label>
+            <input type="text" id="gCode" name="code" placeholder="e.g. MATH 122" required>
+          </div>
+          <div class="field">
+            <label for="gCredits">Credits</label>
+            <input type="number" id="gCredits" name="credits" min="1" max="6" step="1" placeholder="3" required>
+          </div>
+          <div class="field">
+            <label for="gGrade">Grade</label>
+            <select id="gGrade" name="grade" required>
+              <option value="" disabled selected>—</option>
+              <option value="A">A</option>
+              <option value="B+">B+</option>
+              <option value="B">B</option>
+              <option value="C+">C+</option>
+              <option value="C">C</option>
+              <option value="D+">D+</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="padding:9px 16px;"><span class="icon-capsule">＋</span></button>
+        </div>
+      </form>
+
+      <div class="pending-list" id="pendingList"></div>
+
+      <form id="semesterForm">
+        <div class="field" style="margin-top:16px;">
+          <label for="semLabel">Semester label</label>
+          <input type="text" id="semLabel" name="label" placeholder="e.g. Year 1, Semester 1" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary"><span class="icon-capsule">✓</span>Save semester</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h3 class="sub-head">Semester history</h3>
+      <div class="semester-list" id="semesterList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>What-if simulator</h2>
+    <p>See what average you'd need next semester to hit a target cumulative GPA.</p>
+  </div>
+
+  <div class="sim-card">
+    <form id="simForm">
+      <div class="course-row" style="grid-template-columns:1fr 1fr auto;">
+        <div class="field">
+          <label for="targetGpa">Target cumulative GPA</label>
+          <input type="number" id="targetGpa" name="targetGpa" min="0" max="4" step="0.01" placeholder="3.50" required>
+        </div>
+        <div class="field">
+          <label for="nextCredits">Planned credits next semester</label>
+          <input type="number" id="nextCredits" name="nextCredits" min="1" max="30" step="1" placeholder="18" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="padding:9px 16px;">Check</button>
+      </div>
+    </form>
+    <div class="sim-result" id="simResult"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>GPA Tracker — part of Unisphere.</span>
+  <span><a href="index.html">Unisphere</a> · <a href="timetable-index.html">Timetable</a></span>
+</footer>
+
+<script src="theme.js"></script>
+<script src="gpa-script.js"></script>
+</body>
+</html>
